@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReachSignal — APAC Business Contact Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Circular, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #fff8f6;
+            color: #111827;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #FF385C;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #FF385C;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #E31C5F;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #484848;
+            border: 2px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            border-color: #FF385C;
+            color: #FF385C;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .narrow-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(180deg, #fff1f4 0%, #ffffff 100%);
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: #484848;
+            margin-bottom: 8px;
+        }
+
+        .hero .tagline {
+            font-size: 16px;
+            color: #717171;
+            margin-bottom: 32px;
+            font-style: italic;
+        }
+
+        .hero .warning {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #717171;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #717171;
+        }
+
+        /* Social Proof */
+        .social-proof {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 20px 30px;
+            margin: 0 0 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .social-proof p {
+            font-size: 15px;
+            color: #166534;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #484848;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #FF385C;
+        }
+
+        .form-helper {
+            font-size: 12px;
+            color: #717171;
+            margin-top: 4px;
+        }
+
+        /* Checkbox */
+        .checkbox {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .checkbox input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .checkbox label {
+            font-size: 14px;
+            color: #484848;
+            cursor: pointer;
+        }
+
+        /* Progress */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #FF385C;
+            transition: width 0.3s;
+        }
+
+        .step-list {
+            margin: 20px 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .step-item.done { color: #10b981; }
+        .step-item.active { color: #FF385C; font-weight: 600; }
+        .step-item.pending { color: #9ca3af; }
+
+        /* Results */
+        .result-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .result-card.top {
+            border-color: #FF385C;
+            background: #fff1f4;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-high {
+            background: #FFE8ED;
+            color: #E31C5F;
+        }
+
+        .badge-medium {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .confidence-bar {
+            display: flex;
+            gap: 4px;
+            margin: 16px 0;
+            align-items: center;
+        }
+
+        .bar {
+            width: 24px;
+            height: 16px;
+            background: #e5e7eb;
+            border-radius: 2px;
+        }
+
+        .bar.filled {
+            background: #FF385C;
+        }
+
+        /* Email Draft */
+        .email-preview {
+            background: #fff8f6;
+            border: 2px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            margin: 20px 0;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .warning-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        /* Success Box */
+        .success-box {
+            background: #FFE8ED;
+            border: 2px solid #FF385C;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        /* Loading Animation */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin: 40px 0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .progress-circle.done {
+            background: #FF385C;
+            color: white;
+        }
+
+        .progress-circle.active {
+            background: #FF385C;
+            color: white;
+        }
+
+        .progress-circle.pending {
+            background: #e5e7eb;
+            color: #717171;
+        }
+
+        .progress-line {
+            width: 40px;
+            height: 2px;
+            background: #e5e7eb;
+        }
+
+        .progress-line.done {
+            background: #FF385C;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            color: #717171;
+        }
+
+        .progress-label.active {
+            font-weight: 700;
+            color: #FF385C;
+        }
+
+        /* Pricing Table */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .plan-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .plan-card:hover {
+            border-color: #FFB3C1;
+        }
+
+        .plan-card.selected {
+            border-color: #FF385C;
+            background: #fff1f4;
+        }
+
+        .plan-card.featured {
+            border-color: #FF385C;
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #FF385C;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .plan-name {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .plan-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: #FF385C;
+            margin: 12px 0 4px;
+        }
+
+        .plan-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: #717171;
+        }
+
+        .plan-quota {
+            font-size: 14px;
+            color: #484848;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .plan-features {
+            text-align: left;
+            font-size: 13px;
+            color: #717171;
+            margin-bottom: 16px;
+        }
+
+        .plan-features p {
+            margin-bottom: 4px;
+        }
+
+        .plan-cancel {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+
+        .plan-select-btn {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            border: 2px solid #2563eb;
+            background: white;
+            color: #FF385C;
+            transition: all 0.2s;
+        }
+
+        .plan-card.selected .plan-select-btn,
+        .plan-select-btn:hover {
+            background: #FF385C;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .header {
+                padding: 16px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div role="alert" style="padding:16px;background:#fff3cd;color:#222;text-align:center;font-weight:bold">PUBLIC TEST PREVIEW ONLY — No real contact search, mailbox verification, payment, email delivery, or PDF export. Use fictional names and .invalid domains only. No real customer data.</div>
+    <!-- Page 1: Landing -->
+    <div id="page-landing" class="page active">
+        <div class="header">
+            <div class="logo">ReachSignal</div>
+            <button class="btn btn-primary" onclick="goToPage('order')">Try for Free →</button>
+        </div>
+
+        <div class="container">
+            <div class="hero">
+                <h1>Explore a Contact Intelligence Demo<br>with fictional test data</h1>
+                <p class="subtitle">A prototype for testing interface flow, not a live contact service.</p>
+                <p class="tagline">No live database or public-source search is connected.</p>
+                <button class="btn btn-primary" style="padding: 16px 32px; font-size: 18px;" onclick="goToPage('order')">
+                    Start Free Search →
+                </button>
+                <p class="warning">⚠️ Demo only; legal compliance has not been assessed.</p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Candidate Pattern Preview</h3>
+                    <p>A guessed email format is displayed as unknown, not verified.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✉️</div>`r`n                    <h3>Template Email Draft</h3>
+                    <p>Local template only; no AI provider is connected. Review all text before use.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Compliance Reminder</h3>
+                    <p>The prototype does not establish compliance; review applicable requirements separately.</p>
+                </div>
+            </div>
+
+            <div class="social-proof">
+                <p>🧪 Public test preview; use fictional inputs only.</p>
+                <p>No contact data, reachability scores or performance claims are provided.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Order / Pricing -->
+    <div id="page-order" class="page">
+        <div class="header">
+            <div class="logo">ReachSignal</div>
+            <button class="btn btn-secondary" onclick="goToPage('landing')">← Back</button>
+        </div>
+
+        <div class="container" style="max-width: 900px;">
+            <h1 style="font-size: 32px; margin-bottom: 8px; text-align: center;">Choose a Demo Plan</h1>
+            <p style="text-align: center; color: #717171; margin-bottom: 40px;">Illustrative plan selection only. No purchases or subscriptions are available.</p>
+
+            <div class="pricing-grid">
+                <!-- Single Use -->
+                <div class="plan-card" id="plan-single" onclick="selectPlan('single')">
+                    <div class="plan-name">Single Use</div>
+                    <div class="plan-price">$9<span> / search</span></div>
+                    <div class="plan-quota">1 search</div>
+                    <div class="plan-features">
+                        <p>✓ Example candidate preview</p>
+                        <p>✓ No mailbox confidence scores</p>
+                        <p>✓ Email template</p>
+                        <p>✓ Compliance guidance</p>
+                    </div>
+                    <button class="plan-select-btn">Select</button>
+                </div>
+
+                <!-- Starter -->
+                <div class="plan-card featured" id="plan-starter" onclick="selectPlan('starter')">
+                    <div class="plan-badge">🔥 Most Popular</div>
+                    <div class="plan-name">Starter</div>
+                    <div class="plan-price">$29<span> / month</span></div>
+                    <div class="plan-quota">50 searches / mo</div>
+                    <div class="plan-features">
+                        <p>✓ Everything in Single</p>
+                        <p>✓ Bulk export not implemented</p>
+                        <p>✓ Email support not implemented</p>
+                        <p>✓ No contact database is connected</p>
+                    </div>
+                    <button class="plan-select-btn">Select</button>
+                    <div class="plan-cancel">Demo only — no subscription</div>
+                </div>
+
+                <!-- Pro -->
+                <div class="plan-card" id="plan-pro" onclick="selectPlan('pro')">
+                    <div class="plan-name">Pro</div>
+                    <div class="plan-price">$79<span> / month</span></div>
+                    <div class="plan-quota">200 searches / mo</div>
+                    <div class="plan-features">
+                        <p>✓ Everything in Starter</p>
+                        <p>✓ Support not implemented</p>
+                        <p>✓ Team seats not implemented</p>
+                        <p>✓ Bulk upload (coming soon)</p>
+                    </div>
+                    <button class="plan-select-btn">Select</button>
+                    <div class="plan-cancel">Demo only — no subscription</div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 30px;">
+                <h3 style="text-align: left; margin-bottom: 20px;">Before you proceed, please confirm:</h3>
+                <div style="text-align: left;">
+                    <div class="checkbox">
+                        <input type="checkbox" id="cb1" onchange="checkAllBoxes()">
+                        <label for="cb1">I will use this service for legitimate business purposes only</label>
+                    </div>
+                    <div class="checkbox">
+                        <input type="checkbox" id="cb2" onchange="checkAllBoxes()">
+                        <label for="cb2">I will comply with all applicable laws including GDPR, CAN-SPAM, and CASL</label>
+                    </div>
+                    <div class="checkbox">
+                        <input type="checkbox" id="cb3" onchange="checkAllBoxes()">
+                        <label for="cb3">I will verify all contact information independently before use</label>
+                    </div>
+                    <div class="checkbox">
+                        <input type="checkbox" id="cb4" onchange="checkAllBoxes()">
+                        <label for="cb4">I understand this is research-based, not guaranteed accurate</label>
+                    </div>
+                    <div class="checkbox">
+                        <input type="checkbox" id="cb5" onchange="checkAllBoxes()">
+                        <label for="cb5">I accept full responsibility for how I use this information</label>
+                    </div>
+                    <div class="checkbox">
+                        <input type="checkbox" id="cb6" onchange="checkAllBoxes()">
+                        <label for="cb6">I have read and agree to the Terms of Service and Acceptable Use Policy</label>
+                    </div>
+                    <p style="color: #ef4444; font-size: 12px; margin-top: 16px;">Please select a plan and check all boxes to proceed</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="text-align: left; margin-bottom: 20px;">Pay with Card</h3>
+                <div style="background: #fff8f6; border: 2px dashed #d1d5db; padding: 60px; text-align: center; border-radius: 8px; color: #717171; margin-bottom: 20px;">
+                    [Payment placeholder — no provider selected]<br>
+                    <small>No payment is processed in this prototype</small>
+                </div>
+                <p style="font-size: 14px; color: #717171; margin-bottom: 20px;">Demo only — no payment provider is connected</p>
+                <button class="btn btn-primary" id="pay-btn" style="width: 100%;" disabled onclick="simulatePayment()">
+                    Select a plan above to continue
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Input Form -->
+    <div id="page-input" class="page">
+        <div class="header">
+            <div class="logo">ReachSignal</div>
+        </div>
+
+        <div class="narrow-container">
+            <div class="progress-steps">
+                <div class="progress-step">
+                    <div class="progress-circle done">✓</div>
+                    <span class="progress-label">Payment</span>
+                </div>
+                <div class="progress-line done"></div>
+                <div class="progress-step">
+                    <div class="progress-circle active">2</div>
+                    <span class="progress-label active">Input</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="progress-circle pending">3</div>
+                    <span class="progress-label">Processing</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                    <div class="progress-circle pending">4</div>
+                    <span class="progress-label">Results</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom: 24px;">Who are you trying to reach?</h2>
+
+                <div class="form-group">
+                    <label class="form-label">Target Person's Full Name *</label>
+                    <input type="text" class="form-input" id="target-name" placeholder="e.g., John Smith">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Company Name *</label>
+                    <input type="text" class="form-input" id="target-company" placeholder="e.g., Acme Corporation">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Department/Division (optional)</label>
+                    <input type="text" class="form-input" id="target-dept" placeholder="e.g., Sales, APAC, Engineering">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Job Title/Role (if known)</label>
+                    <input type="text" class="form-input" id="target-title" placeholder="e.g., VP of Sales, Head of BD">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Company Domain (optional)</label>
+                    <input type="text" class="form-input" id="target-domain" placeholder="e.g., example.invalid">
+                    <p class="form-helper">Helps improve accuracy</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Purpose of Contact *</label>
+                    <select class="form-input" id="target-purpose">
+                        <option>Partnership Discussion</option>
+                        <option>Sales/Product Introduction</option>
+                        <option>Investment Opportunity</option>
+                        <option>Recruiting/Hiring</option>
+                        <option>Media/Press Inquiry</option>
+                        <option>Other Business Development</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Brief Context</label>
+                    <textarea class="form-input" id="target-context" rows="3" placeholder="Why do you need to contact this person?"></textarea>
+                    <p class="form-helper">50-200 characters</p>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; padding: 16px; margin-top: 32px;" onclick="startSearch()">
+                    Start Search
+                </button>
+
+                <p style="text-align: center; font-size: 14px; color: #717171; margin-top: 16px;">
+                    ⏱️ Estimated time: 1-2 minutes
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Processing -->
+    <div id="page-processing" class="page">
+        <div class="header">
+            <div class="logo">ReachSignal</div>
+        </div>
+
+        <div class="narrow-container">
+            <div style="text-align: center; margin: 60px 0 40px;">
+                <div style="font-size: 64px; margin-bottom: 16px;" class="loading">🔎</div>
+                <h2 style="font-size: 32px; margin-bottom: 8px;">Simulating a candidate preview...</h2>
+            </div>
+
+            <div class="card">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; margin-bottom: 32px;">
+                    <p><strong>⏱️ Elapsed:</strong> <span id="elapsed-time">0:00</span></p>
+                    <p style="color: #717171;"><strong>Est:</strong> 1:15</p>
+                </div>
+
+                <h3 style="margin-bottom: 16px;">Current Step:</h3>
+                <div class="step-list" id="step-list">
+                    <div class="step-item pending"><span>⏳</span> Demo: input received</div>
+                    <div class="step-item pending"><span>⏳</span> Demo: no public source search</div>
+                    <div class="step-item pending"><span>⏳</span> Demo: generate a pattern</div>
+                    <div class="step-item pending"><span>⏳</span> Demo: no verification</div>
+                    <div class="step-item pending"><span>⏳</span> Demo: no ranking</div>
+                </div>
+            </div>
+
+            <div class="card" style="background: #fff1f4; margin-top: 20px;">
+                <div style="font-size: 32px; margin-bottom: 12px;">💡</div>
+                <h3 style="margin-bottom: 8px;">Did you know?</h3>
+                <p id="tip-text">This is a simulated preview; no contact lookup is performed.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Results -->
+    <div id="page-results" class="page">
+        <div class="header">
+            <div class="logo">ReachSignal</div>
+        </div>
+
+        <div class="container" style="max-width: 900px;">
+            <div class="success-box">
+                <div style="font-size: 64px; margin-bottom: 16px;">🎉</div>
+                <h2 style="font-size: 32px; margin-bottom: 8px;">Prototype Candidate Preview</h2>
+                <p style="font-size: 18px; color: #717171; margin-bottom: 8px;">
+                    Target: <span id="results-target">Jane Doe @ Example</span>
+                </p>
+                <p style="font-size: 14px; color: #9ca3af;">One generated candidate; verification status: unknown. Additional cards are illustrative examples only.</p>
+            </div>
+
+            <h3 style="margin-bottom: 20px;">Top Contact Candidates</h3>
+
+            <div class="result-card top">
+                <div class="result-header">
+                    <h3>Candidate (unverified)</h3>
+                    <span id="candidate-badge" class="badge badge-medium">unknown</span>
+                </div>
+
+                <div style="background: #f9fafb; padding: 12px 16px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 18px; font-weight: 700; margin-bottom: 16px;" id="email-1">
+                    jane.doe@example.invalid
+                </div>
+
+                <p id="candidate-status" style="margin-bottom:8px;">Verification status: unknown</p>
+                <p id="candidate-origin" style="margin-bottom:8px;">Origin: pattern</p>
+                <p id="candidate-evidence" style="margin-bottom:8px; white-space:pre-wrap; overflow-wrap:anywhere;">No evidence. Generated from the entered name and domain; no public-source lookup, MX or SMTP check was performed.</p>
+                <p id="candidate-error" role="alert" style="margin-bottom:16px;"></p>
+
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-primary" style="flex: 1;" onclick="copyEmail()">Copy Email</button>
+                    <button class="btn btn-secondary" style="flex: 1;">Mark as Tried</button>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="result-header">
+                    <h3 style="font-size: 18px;">Illustrative example only — j.smith@example.invalid</h3>
+                    <span class="badge badge-high">unknown</span>
+                </div>
+                <p style="font-size: 14px; color: #717171;">Example format only; not checked or verified.</p>
+            </div>
+
+            <div class="result-card">
+                <div class="result-header">
+                    <h3 style="font-size: 18px;">Illustrative example only — jsmith@example.invalid</h3>
+                    <span class="badge badge-medium">unknown</span>
+                </div>
+                <p style="font-size: 14px; color: #717171;">Example format only; not checked or verified.</p>
+            </div>
+
+            <div class="warning-box">
+                <div class="warning-icon">⚠️</div>
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">PLEASE READ BEFORE USING</h3>
+                <p style="margin-bottom: 12px;">This prototype does not search public sources or verify mailboxes. Before contacting:</p>
+                <p style="font-size: 14px; margin-bottom: 4px;">✓ Verify the email independently</p>
+                <p style="font-size: 14px; margin-bottom: 4px;">✓ Ensure you have legitimate business reason</p>
+                <p style="font-size: 14px; margin-bottom: 4px;">✓ Include clear opt-out option in your message</p>
+                <p style="font-size: 14px;">✓ Comply with GDPR/CAN-SPAM/CASL in your region</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <h3 style="margin-bottom: 20px;">Ready to compose your outreach email?</h3>
+                <button class="btn btn-primary" style="padding: 16px 32px; font-size: 18px;" onclick="goToPage('email')">
+                    Create Professional Email
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Email Draft -->
+    <div id="page-email" class="page">
+        <div class="header">
+            <div class="logo">ReachSignal</div>
+        </div>
+
+        <div class="container" style="max-width: 800px;">
+            <h2 style="margin-bottom: 8px;">Now, tell us about yourself</h2>
+            <p style="color: #717171; margin-bottom: 32px;">(So we can write your email)</p>
+
+            <div class="card" style="margin-bottom: 30px;">
+                <div class="form-group">
+                    <label class="form-label">Your Full Name *</label>
+                    <input type="text" class="form-input" id="sender-name" placeholder="e.g., Jane Doe">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Job Title *</label>
+                    <input type="text" class="form-input" id="sender-title" placeholder="e.g., Business Development Manager">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Company *</label>
+                    <input type="text" class="form-input" id="sender-company" placeholder="e.g., TechStartup Inc.">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Your Email *</label>
+                    <input type="email" class="form-input" id="sender-email" placeholder="e.g., jane@techstartup.com">
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; padding: 16px;" onclick="generateEmail()">
+                    Generate Email
+                </button>
+            </div>
+
+            <div id="email-draft-section" style="display: none;">
+                <div class="card">
+                    <h3 style="margin-bottom: 20px;">✉️ Your Professional Email Draft</h3>
+
+                    <div class="form-group">
+                        <label class="form-label">To:</label>
+                        <p style="font-family: 'Courier New', monospace;" id="email-to">jane.doe@example.invalid</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Subject:</label>
+                        <input type="text" class="form-input" id="email-subject" value="">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Body:</label>
+                        <textarea class="form-input" id="email-body" rows="16" style="font-family: 'Courier New', monospace;"></textarea>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid #e5e7eb;">
+                        <p style="font-size: 12px; color: #717171;">Word count: <span id="word-count">0</span> words</p>
+                        <p style="font-size: 12px; color: #717171;">Tone: Professional</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="regenerateEmail()">Regenerate (2 left)</button>
+                    <button class="btn btn-primary" style="flex: 1;" onclick="goToPage('delivery')">Continue to Delivery</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: Delivery -->
+    <div id="page-delivery" class="page">
+        <div class="header">
+            <div class="logo">ReachSignal</div>
+        </div>
+
+        <div class="narrow-container">
+            <div class="success-box">
+                <div style="font-size: 64px; margin-bottom: 16px;">📦</div>
+                <h2 style="font-size: 32px;">Your email draft is ready!</h2>
+            </div>
+
+            <div class="card" style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 20px;">How would you like to receive it?</h3>
+
+                <div style="background: #f9fafb; padding: 24px; border-radius: 8px; margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 16px;">Option 1: Email to me</h4>
+                    <label class="form-label">Send results to:</label>
+                    <input type="email" class="form-input" id="delivery-email" style="opacity: 0.7;" readonly>
+
+                    <p style="font-size: 14px; margin-top: 16px; margin-bottom: 8px;">Illustrative delivery contents (not available):</p>
+                    <p style="font-size: 14px; margin-bottom: 4px;">✓ Top 5 contact candidates</p>
+                    <p style="font-size: 14px; margin-bottom: 4px;">✓ Your personalized email draft</p>
+                    <p style="font-size: 14px;">✓ PDF summary report</p>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 20px;" onclick="sendResults()">
+                    Demo Delivery (no email sent)
+                </button>
+
+                <div style="text-align: center; margin: 20px 0; color: #717171;">or</div>
+
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Demo only: nothing was copied.')">Copy Email Draft</button>
+                    <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Demo only: nothing was copied.')">Copy Contact Info</button>
+                    <button class="btn btn-secondary" style="width: 100%;" onclick="alert('Demo only: no PDF was downloaded.')">Download PDF Report</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                    <span style="font-size: 32px;">🔐</span>
+                    <h3 style="font-size: 20px; font-weight: 700;">Privacy &amp; Data Retention</h3>
+                </div>
+
+                <p style="font-size: 14px; margin-bottom: 12px;">Your privacy matters:</p>
+                <p style="font-size: 14px; margin-bottom: 8px;">✓ We do NOT store the contact info in any database</p>
+                <p style="font-size: 14px; margin-bottom: 8px;">✓ This page has no server-side data storage; do not enter personal or customer data.</p>
+                <p style="font-size: 14px; margin-bottom: 8px;">✓ No payment information is collected by this prototype</p>
+
+                <div style="background: #f9fafb; padding: 16px; border-radius: 8px; margin-top: 16px;">
+                    <p style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">Data in this demo:</p>
+                    <p style="font-size: 14px;">✓ Inputs remain only in the current page session.</p>
+                    <p style="font-size: 14px;">✓ No actual contact search is performed.</p>
+                    <p style="font-size: 14px;">✓ No email is sent or stored by this demo.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary" style="padding: 16px 32px;" onclick="goToPage('landing')">
+                    Start Another Search →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="contact-model.js"></script>
+    <script>
+        // Global state
+        let searchData = {
+            targetName: '',
+            targetCompany: '',
+            targetDomain: '',
+            senderEmail: ''
+        };
+
+        let selectedPlan = null;
+
+        // Page navigation
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Select pricing plan
+        function selectPlan(plan) {
+            selectedPlan = plan;
+            ['single', 'starter', 'pro'].forEach(p => {
+                document.getElementById('plan-' + p).classList.remove('selected');
+            });
+            document.getElementById('plan-' + plan).classList.add('selected');
+
+            const labels = { single: 'Demo: continue with Single', starter: 'Demo: continue with Starter', pro: 'Demo: continue with Pro' };
+            const payBtn = document.getElementById('pay-btn');
+            payBtn.textContent = labels[plan];
+            checkAllBoxes();
+        }
+
+        // Check all legal checkboxes
+        function checkAllBoxes() {
+            const allChecked = ['cb1', 'cb2', 'cb3', 'cb4', 'cb5', 'cb6'].every(
+                id => document.getElementById(id).checked
+            );
+            const payBtn = document.getElementById('pay-btn');
+            payBtn.disabled = !(allChecked && selectedPlan);
+            if (!selectedPlan) {
+                payBtn.textContent = 'Select a plan above to continue';
+            }
+        }
+
+        // Simulate payment
+        function simulatePayment() {
+            goToPage('input');
+        }
+
+        // Start search
+        function startSearch() {
+            const name = document.getElementById('target-name').value;
+            const company = document.getElementById('target-company').value;
+
+            if (!name || !company) {
+                alert('Please fill in required fields (Name and Company)');
+                return;
+            }
+
+            searchData.targetName = name;
+            searchData.targetCompany = company;
+            searchData.targetDomain = document.getElementById('target-domain').value.trim().toLowerCase();
+            if (!/^[a-z0-9][a-z0-9.-]*\.invalid$/.test(searchData.targetDomain)) { alert('For this public demo use a fictional .invalid domain, for example example.invalid.'); return; }
+
+            goToPage('processing');
+            simulateProcessing();
+        }
+
+        // Simulate processing
+        function simulateProcessing() {
+            const steps = [
+                'Demo: input received',
+                'Demo: no public source search',
+                'Demo: generate a pattern',
+                'Demo: no verification',
+                'Demo: no ranking'
+            ];
+
+            const tips = [
+                'This is a simulated preview; no contact lookup is performed.',
+                'Best practice: Always include an opt-out link in cold emails',
+                'Privacy and outreach rules depend on the jurisdiction and circumstances.',
+                'Pro tip: Personalize the subject line for better open rates',
+                'No email delivery is available in this preview.'
+            ];
+
+            let progress = 0;
+            let currentStep = 0;
+            let elapsedSeconds = 0;
+
+            const interval = setInterval(() => {
+                elapsedSeconds++;
+                const minutes = Math.floor(elapsedSeconds / 60);
+                const seconds = elapsedSeconds % 60;
+                document.getElementById('elapsed-time').textContent =
+                    minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+
+                progress += 1.3;
+                document.getElementById('progress-fill').style.width = Math.min(progress, 100) + '%';
+
+                if (elapsedSeconds % 15 === 0 && currentStep < steps.length) {
+                    const stepItems = document.querySelectorAll('.step-item');
+                    if (currentStep > 0) {
+                        stepItems[currentStep - 1].className = 'step-item done';
+                        stepItems[currentStep - 1].innerHTML = '<span>✓</span> ' + steps[currentStep - 1];
+                    }
+                    if (currentStep < steps.length) {
+                        stepItems[currentStep].className = 'step-item active';
+                        stepItems[currentStep].innerHTML = '<span>🔄</span> ' + steps[currentStep];
+                    }
+                    currentStep++;
+                }
+
+                if (elapsedSeconds % 10 === 0) {
+                    document.getElementById('tip-text').textContent = tips[Math.floor(Math.random() * tips.length)];
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        updateResultsPage();
+                        goToPage('results');
+                    }, 500);
+                }
+            }, 100);
+        }
+
+        // Display only records accepted by the shared conservative model. Evidence
+        // remains caller-supplied; the renderer performs no network checks.
+        function renderCandidate(input) {
+            const set = (id, value) => { document.getElementById(id).textContent = value; };
+            set('email-1', '');
+            set('email-to', '');
+            document.getElementById('email-draft-section').style.display = 'none';
+            set('candidate-status', 'Verification status: unknown');
+            set('candidate-badge', 'unknown');
+            set('candidate-origin', 'Origin: unavailable');
+            set('candidate-evidence', 'No evidence displayed.');
+            set('candidate-error', '');
+            try {
+                if (typeof ContactModel === 'undefined' || !ContactModel || typeof ContactModel.createCandidate !== 'function') throw new Error('model unavailable');
+                const candidate = ContactModel.createCandidate(input);
+                set('email-1', candidate.email);
+                set('candidate-status', 'Verification status: ' + candidate.status);
+                set('candidate-badge', candidate.status);
+                const fixtureEvidence = candidate.evidence.some(e => e.source.method.startsWith('fixture:'));
+                set('candidate-origin', fixtureEvidence ? 'Origin: FIXTURE ONLY — synthetic, not an online source' : 'Origin: ' + candidate.origin + ' (caller-supplied; not independently confirmed)');
+                const details = candidate.evidence.map(e =>
+                    [e.type, e.outcome, 'subject: ' + e.subject, 'method: ' + e.source.method,
+                     'observed: ' + e.source.observedAt, e.source.url ? 'source URL: ' + e.source.url : 'source URL: not provided',
+                     e.errorCode ? 'error: ' + e.errorCode : ''].filter(Boolean).join(' | ')
+                );
+                set('candidate-evidence', details.length ? 'Caller-supplied evidence (not independently verified):\n' + details.join('\n') : 'No evidence. No public-source lookup, MX or SMTP check was performed.');
+            } catch (_) {
+                set('candidate-error', 'Error: candidate unavailable. Input or evidence could not be processed; nothing was verified.');
+            }
+        }
+
+        // Update results page
+        function updateResultsPage() {
+            document.getElementById('results-target').textContent =
+                searchData.targetName + ' @ ' + searchData.targetCompany;
+
+            const firstName = searchData.targetName.split(' ')[0].toLowerCase();
+            const lastName = searchData.targetName.split(' ')[1]?.toLowerCase() || 'smith';
+            const domain = searchData.targetDomain;
+
+            renderCandidate({email: firstName + '.' + lastName + '@' + domain, origin: 'pattern', evidence: []});
+        }
+
+        // Copy email
+        function copyEmail() {
+            const email = document.getElementById('email-1').textContent;
+            if (!email) { alert('Candidate unavailable; nothing to copy.'); return; }
+            navigator.clipboard.writeText(email);
+            alert('📋 Email copied to clipboard: ' + email);
+        }
+
+        // Generate email
+        function generateEmail() {
+            if (!document.getElementById('email-1').textContent) { alert('Candidate unavailable; cannot create draft.'); return; }
+            const senderName = document.getElementById('sender-name').value;
+            const senderTitle = document.getElementById('sender-title').value;
+            const senderCompany = document.getElementById('sender-company').value;
+            const senderEmail = document.getElementById('sender-email').value;
+
+            if (!senderName || !senderTitle || !senderCompany || !senderEmail) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            searchData.senderEmail = senderEmail;
+
+            const firstName = searchData.targetName.split(' ')[0];
+            const subject = `Partnership opportunity - ${senderCompany} x ${searchData.targetCompany}`;
+
+            const body = `Dear ${firstName},
+
+I'm reaching out from ${senderCompany} to discuss a potential opportunity with ${searchData.targetCompany}.
+
+[Add a researched, accurate reason for contacting this person.]
+
+Would you be open to a brief 15-minute call next week to explore if there's a fit?
+
+Best regards,
+${senderName}
+${senderTitle}
+${senderCompany}
+${senderEmail}
+
+P.S. If you're not the right person, I'd appreciate being pointed in the right direction.
+
+---
+To unsubscribe from future emails, reply with "unsubscribe"`;
+
+            document.getElementById('email-to').textContent = document.getElementById('email-1').textContent;
+            document.getElementById('email-subject').value = subject;
+            document.getElementById('email-body').value = body;
+            document.getElementById('word-count').textContent = body.split(/\s+/).length;
+
+            document.getElementById('email-draft-section').style.display = 'block';
+        }
+
+        // Regenerate email
+        function regenerateEmail() {
+            alert('Demo only: the draft was not regenerated.');
+        }
+
+        // Send results
+        function sendResults() {
+            document.getElementById('delivery-email').value = searchData.senderEmail;
+            alert('Demo only. No email was sent and no report was delivered.');
+        }
+    </script>
+</body>
+</html>
+
+
+
+
